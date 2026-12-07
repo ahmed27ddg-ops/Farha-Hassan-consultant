@@ -1,0 +1,766 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سكينة | عيادة أ. فرحة حسن للاستشارات والعلاج النفسي</title>
+    
+    <!-- استيراد خطوط جوجل العربية الاحترافية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F4F7F5',
+                            100: '#E5EDE8',
+                            200: '#CBE0D4',
+                            300: '#A3C8B3',
+                            400: '#76AA8E',
+                            500: '#538E70',
+                            600: '#3E7258',
+                            700: '#325B47',
+                            800: '#29493A',
+                            900: '#223D31',
+                        },
+                        sand: {
+                            50: '#FDFBF7',
+                            100: '#F9F4EA',
+                            200: '#F1E6D2',
+                            300: '#E5D2B2',
+                            400: '#D5B88B',
+                        },
+                        slatecalm: {
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(62, 114, 88, 0.08)',
+                        'card': '0 4px 24px -4px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FDFBF7;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* تأثير زجاجي ناعم */
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* حركة تنفس هادئة للعناصر الزخرفية */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F7F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A3C8B3;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #538E70;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900">
+
+    <!-- ===================================================================== -->
+    <!-- 1. الشريط العلوي (Navigation Bar)                                      -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-sage-200/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار واسم العيادة -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sage-500 to-sage-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-spa text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-xl text-sage-900 leading-tight">سكينة</span>
+                        <span class="block text-xs text-sage-600 font-medium">عيادة أ. فرحة حسن النفسية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold font-heading text-slate-700">
+                    <a href="#home" class="hover:text-sage-600 transition-colors">الرئيسية</a>
+                    <a href="#about" class="hover:text-sage-600 transition-colors">من أنا</a>
+                    <a href="#services" class="hover:text-sage-600 transition-colors">التخصصات العلاجية</a>
+                    <a href="#methodology" class="hover:text-sage-600 transition-colors">رحلة التعافي</a>
+                    <a href="#assessment" class="hover:text-sage-600 transition-colors">مقياس الاطمئنان</a>
+                    <a href="#articles" class="hover:text-sage-600 transition-colors">مقالات نفسية</a>
+                    <a href="#faq" class="hover:text-sage-600 transition-colors">الأسئلة الشائعة</a>
+                </nav>
+
+                <!-- أزرار الإجراءات السريعة -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="https://wa.me/201029132258?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B9%20%D8%A3.%20%D9%81%D8%B1%D8%AD%D8%A9%20%D8%AD%D8%B3%D9%86" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-heading font-bold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span dir="ltr">01029132258</span>
+                    </a>
+                    <a href="#booking" class="px-5 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-heading font-bold text-sm shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>احجز جلستك الآن</span>
+                    </a>
+                </div>
+
+                <!-- زر القائمة للهواتف -->
+                <button id="mobileMenuBtn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl bg-sage-100 text-sage-800 hover:bg-sage-200 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الهواتف المنسدلة -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-sand-50 border-b border-sage-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-heading font-semibold text-slate-700 hover:bg-sage-100 hover:text-sage-800">الرئيسية</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl font-heading font-semibold text-slate-700 hover:bg-sage-100 hover:text-sage-800">من أنا (أ. فرحة حسن)</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl font-heading font-semibold text-slate-700 hover:bg-sage-100 hover:text-sage-800">التخصصات العلاجية</a>
+            <div class="pt-2 space-y-2">
+                <a href="https://wa.me/201029132258?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B9%20%D8%A3.%20%D9%81%D8%B1%D8%AD%D8%A9%20%D8%AD%D8%B3%D9%86" target="_blank" rel="noopener noreferrer" class="mobile-link flex items-center justify-center gap-2 w-full text-center px-5 py-3 rounded-2xl bg-emerald-600 text-white font-heading font-bold shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>تواصل واتساب: <span dir="ltr">01029132258</span></span>
+                </a>
+                <a href="#booking" class="mobile-link block w-full text-center px-5 py-3 rounded-2xl bg-sage-600 text-white font-heading font-bold shadow-sm">
+                    احجز جلستك الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. القسم الرئيسي (Hero Section)                                       -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-sage-50/90 via-sand-50 to-sand-50">
+        <!-- خلفيات زخرفية ناعمة -->
+        <div class="absolute top-20 -right-24 w-96 h-96 bg-sage-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -left-24 w-80 h-80 bg-sand-200/60 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- النص الترحيبي والرسالة -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-sm font-bold font-heading">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sage-500 animate-pulse"></span>
+                        <span>مساحتك الآمنة للإنصات والتعافي دون أحكام</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-snug lg:leading-tight">
+                        مساحتك الآمنة للتعافي والهدوء النفسي مع 
+                        <span class="text-sage-600 relative inline-block">
+                            أ. فرحة حسن
+                            <svg class="w-full h-3 -mt-1 text-sage-300" viewBox="0 0 200 12" fill="none">
+                                <path d="M2 9.5C55 2.5 145 2.5 198 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        لست مضطراً لحمل كل هذا الثقل بمفردك. نرافقك بخطوات علمية وإنسانية دافئة لتجاوز القلق، ضغوط الحياة، واستعادة توازنك الداخلي وسلامك النفسي في بيئة تتسم بالسرية التامة.
+                    </p>
+
+                    <!-- أزرار الدعوة لاتخاذ إجراء (CTAs) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#booking" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-heading font-bold text-base shadow-soft hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+                            <span>ابدأ رحلة التعافي - احجز جلسة</span>
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </a>
+                        <a href="https://wa.me/201029132258?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9%20%D9%85%D8%B9%20%D8%A3.%20%D9%81%D8%B1%D8%AD%D8%A9%20%D8%AD%D8%B3%D9%86" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-base shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>تواصل واتساب مباشر</span>
+                        </a>
+                    </div>
+
+                    <!-- شارات الثقة السريعة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-sage-200/70">
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/70 px-4 py-3 rounded-2xl border border-sage-100">
+                            <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700">سرية وخصوصية 100%</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/70 px-4 py-3 rounded-2xl border border-sage-100">
+                            <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700">جلسات أونلاين وحضورية</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/70 px-4 py-3 rounded-2xl border border-sage-100">
+                            <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700">خطط علاجية مخصصة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- البطاقة البصرية الجانبية -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- إطار الصورة -->
+                        <div class="rounded-[2.2rem] overflow-hidden bg-gradient-to-br from-sage-200 to-sand-200 p-3 shadow-soft border border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" 
+                                alt="أ. فرحة حسن - أخصائية ومعالجة نفسية" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x700/E5EDE8/325B47?text=أ.+فرحة+حسن+-+معالجة+نفسية';"
+                                class="w-full h-[430px] object-cover object-top rounded-[1.8rem]"
+                            >
+                        </div>
+
+                        <!-- بطاقة عائمة للتقييم -->
+                        <div class="animate-float absolute -bottom-5 -right-4 sm:-right-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-card border border-sage-100 flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-sand-100 text-amber-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <div class="font-heading font-extrabold text-slate-900 text-base">+1,200 جلسة ناجحة</div>
+                                <div class="text-xs text-slate-500">معدل رضا المستفيدين 4.9/5</div>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة عائمة للاعتماد -->
+                        <div class="hidden sm:flex absolute top-6 -left-6 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-card border border-sage-100 items-center gap-2.5">
+                            <i class="fa-solid fa-certificate text-sage-600 text-lg"></i>
+                            <span class="text-xs font-bold font-heading text-slate-700">معتمدة في العلاج المعرفي السلوكي (CBT)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. قسم من أنا (About Therapist - أ. فرحة حسن)                         -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-20 bg-white border-y border-sage-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- بطاقة الرؤية والرسالة الشخصية -->
+                <div class="lg:col-span-5">
+                    <div class="bg-sage-50 rounded-3xl p-8 border border-sage-200/70 space-y-6 relative overflow-hidden">
+                        <i class="fa-solid fa-quote-right text-6xl text-sage-200/80 absolute top-5 left-6"></i>
+                        
+                        <div class="w-14 h-14 rounded-2xl bg-sage-600 text-white flex items-center justify-center text-2xl shadow-sm">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+
+                        <h3 class="text-2xl font-heading font-bold text-sage-900">فلسفتي في العلاج النفسي</h3>
+                        
+                        <p class="text-slate-700 leading-relaxed text-base">
+                            "أؤمن بأن كل إنسان يمتلك بداخله بذرة التعافي والقدرة على النهوض، ولكن أحياناً نحتاج إلى مرآة صادقة ومكان آمن لنفهم مشاعرنا ونعيد ترتيب أفكارنا. دوري معك ليس إصدار الأحكام أو تقديم نصائح جاهزة، بل السير بجانبك بأدوات علمية مثبتة حتى تستعيد زمام حياتك."
+                        </p>
+
+                        <div class="pt-4 border-t border-sage-200 flex items-center justify-between">
+                            <div>
+                                <div class="font-heading font-extrabold text-sage-900 text-lg">أ. فرحة حسن</div>
+                                <div class="text-sm text-sage-600">أخصائية نفسية إكلينيكية ومعالجة نفسية</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white text-sage-700 text-xs font-bold border border-sage-200">
+                                خبرة +8 سنوات
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- السيرة المهنية والمؤهلات -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-100 text-sage-800 text-xs font-bold font-heading">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>تعرّف على معالجتك النفسية</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900">
+                        أ. فرحة حسن — شريكتك في رحلة التوازن والصحة النفسية
+                    </h2>
+
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        أخصائية نفسية متخصصة في تقديم الدعم النفسي والعلاج الفردي والأسري للبالغين والشباب. أجمع بين أحدث الأساليب العلمية المعتمدة عالمياً وبين الدفء الإنساني والتعاطف العميق لبناء علاقة علاجية قائمة على الأمان والثقة المتبادلة.
+                    </p>
+
+                    <!-- المؤهلات والمدارس العلاجية -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/80 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">التأهيل الأكاديمي</h4>
+                                <p class="text-sm text-slate-600 mt-1">ماجستير في علم النفس الإكلينيكي والصحة النفسية ودبلوم الإرشاد الأسري.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/80 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">العلاج المعرفي السلوكي (CBT)</h4>
+                                <p class="text-sm text-slate-600 mt-1">تعديل أنماط التفكير السلبية وإدارة القلق والاكتئاب بأساليب عملية.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/80 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">العلاج بالقبول والالتزام (ACT)</h4>
+                                <p class="text-sm text-slate-600 mt-1">تنمية المرونة النفسية واليقظة الذهنية (Mindfulness) للتعامل مع الضغوط.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/80 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-people-roof"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">الإرشاد الزواجي والأسري</h4>
+                                <p class="text-sm text-slate-600 mt-1">تحسين مهارات التواصل وحل الخلافات وبناء علاقات صحية ومستقرة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. الأقسام والتخصصات العلاجية (Services & Specialties)                -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-bold font-heading">
+                    خدمات متخصصة وشاملة
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900">
+                    الأقسام والتخصصات العلاجية
+                </h2>
+                <p class="text-slate-600 text-lg">
+                    نقدم برامج علاجية وجلسات فردية مصممة خصيصاً لتلائم احتياجاتك النفسية وظروفك الشخصية.
+                </p>
+            </div>
+
+            <!-- أزرار تصفية التخصصات التفاعلية -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="serviceFilters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition-all bg-sage-600 text-white shadow-sm">
+                    جميع التخصصات
+                </button>
+                <button data-filter="mood" class="filter-btn px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition-all bg-white text-slate-700 hover:bg-sage-100 border border-sage-200">
+                    القلق والمزاج
+                </button>
+                <button data-filter="family" class="filter-btn px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition-all bg-white text-slate-700 hover:bg-sage-100 border border-sage-200">
+                    الأسرة والعلاقات
+                </button>
+                <button data-filter="growth" class="filter-btn px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition-all bg-white text-slate-700 hover:bg-sage-100 border border-sage-200">
+                    الصدمات وتطوير الذات
+                </button>
+            </div>
+
+            <!-- شبكة بطاقات التخصصات -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid">
+                
+                <!-- بطاقة 1 -->
+                <div data-category="mood" class="service-card bg-white rounded-3xl p-7 border border-sage-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-slate-900 mb-3">
+                            علاج القلق والتوتر ونوبات الهلع
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            التحرر من التفكير المفرط (Overthinking)، القلق العام، الرهاب الاجتماعي، ونوبات الهلع المفاجئة عبر تقنيات التهدئة وإعادة البناء المعرفي.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">50 دقيقة / جلسة</span>
+                        <button onclick="selectSpecialtyAndBook('علاج القلق والتوتر ونوبات الهلع')" class="text-sm font-heading font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1.5">
+                            <span>احجز هذا التخصص</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div data-category="mood" class="service-card bg-white rounded-3xl p-7 border border-sage-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-slate-900 mb-3">
+                            علاج الاكتئاب واضطرابات المزاج
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            مساندتك لتجاوز مشاعر الانطفاء، فقدان الشغف، الحزن المستمر، والاحتراق النفسي والوظيفي لاستعادة طاقتك ورغبتك في الحياة تدريجياً.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">50 دقيقة / جلسة</span>
+                        <button onclick="selectSpecialtyAndBook('علاج الاكتئاب واضطرابات المزاج')" class="text-sm font-heading font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1.5">
+                            <span>احجز هذا التخصص</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div data-category="family" class="service-card bg-white rounded-3xl p-7 border border-sage-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-slate-900 mb-3">
+                            الاستشارات الأسرية والزوجية
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            إصلاح جسور التواصل بين الزوجين، التعامل الصحي مع الخلافات، استشارات ما قبل الزواج، وبناء بيئة أسرية آمنة وداعمة.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">60 دقيقة / جلسة</span>
+                        <button onclick="selectSpecialtyAndBook('الاستشارات الأسرية والزوجية')" class="text-sm font-heading font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1.5">
+                            <span>احجز هذا التخصص</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة 4 -->
+                <div data-category="growth" class="service-card bg-white rounded-3xl p-7 border border-sage-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-slate-900 mb-3">
+                            تجاوز الصدمات النفسية والفقد
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            معالجة الآثار العاطفية للصدمات السابقة، تجارب الطفولة المؤلمة، وصدمات الفقد والانفصال في مساحة آمنة تحترم وتيرتك الخاصة.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">50 دقيقة / جلسة</span>
+                        <button onclick="selectSpecialtyAndBook('تجاوز الصدمات النفسية والفقد')" class="text-sm font-heading font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1.5">
+                            <span>احجز هذا التخصص</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة 5 -->
+                <div data-category="growth" class="service-card bg-white rounded-3xl p-7 border border-sage-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-slate-900 mb-3">
+                            بناء الثقة بالنفس وتطوير الذات
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            التغلب على جلد الذات، وضع الحدود الصحية في العلاقات، تعزيز تقدير الذات، واتخاذ القرارات المصيرية بثقة ووضوح.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">50 دقيقة / جلسة</span>
+                        <button onclick="selectSpecialtyAndBook('بناء الثقة بالنفس وتطوير الذات')" class="text-sm font-heading font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1.5">
+                            <span>احجز هذا التخصص</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة 6 -->
+                <div data-category="family" class="service-card bg-white rounded-3xl p-7 border border-sage-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-slate-900 mb-3">
+                            الدعم النفسي للمراهقين والشباب
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            مرافقة الشباب والمراهقين في تحديات الهوية، ضغوط الدراسة والمستقبل، تنظيم المشاعر، والتواصل الفعّال مع الأهل.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">50 دقيقة / جلسة</span>
+                        <button onclick="selectSpecialtyAndBook('الدعم النفسي للمراهقين والشباب')" class="text-sm font-heading font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1.5">
+                            <span>احجز هذا التخصص</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. منهجية العمل وخطوات البدء (How It Works / Methodology)             -->
+    <!-- ===================================================================== -->
+    <section id="methodology" class="py-20 bg-sage-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#CBE0D4 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-sage-800 text-sage-200 text-xs font-bold font-heading border border-sage-700">
+                    خطوات بسيطة وواضحة
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white">
+                    كيف تبدأ رحلة التعافي معنا؟
+                </h2>
+                <p class="text-sage-200 text-lg">
+                    صممنا تجربة الحجز والمتابعة لتكون مريحة، مرنة، وخالية من أي تعقيدات.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- خطوة 1 -->
+                <div class="bg-sage-800/70 backdrop-blur-sm border border-sage-700 rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-500 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        1
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">اختر نوع الجلسة</h3>
+                    <p class="text-sage-200 text-sm leading-relaxed">
+                        حدد ما يناسبك سواء كانت جلسة استشارية أونلاين من منزلك أو جلسة حضورية في العيادة.
+                    </p>
+                </div>
+
+                <!-- خطوة 2 -->
+                <div class="bg-sage-800/70 backdrop-blur-sm border border-sage-700 rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-500 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        2
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">حدد الموعد المناسب</h3>
+                    <p class="text-sage-200 text-sm leading-relaxed">
+                        اختر اليوم والوقت الملائم لجدولك وسنؤكد حجزك فوراً مع إرسال تفاصيل الجلسة بسرية.
+                    </p>
+                </div>
+
+                <!-- خطوة 3 -->
+                <div class="bg-sage-800/70 backdrop-blur-sm border border-sage-700 rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-500 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        3
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">الجلسة التقييمية الأولى</h3>
+                    <p class="text-sage-200 text-sm leading-relaxed">
+                        مساحة مفتوحة للتعارف، الاستماع لمشكلتك بعمق، وتحديد أهدافك النفسية دون أي ضغط.
+                    </p>
+                </div>
+
+                <!-- خطوة 4 -->
+                <div class="bg-sage-800/70 backdrop-blur-sm border border-sage-700 rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-500 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        4
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">خطة التعافي والمتابعة</h3>
+                    <p class="text-sage-200 text-sm leading-relaxed">
+                        نبدأ معاً في تطبيق المهارات العلاجية ومتابعة تطورك خطوة بخطوة نحو الاستقرار النفسي.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. أداة تفاعلية: مقياس الاطمئنان النفسي السريع (Self-Check Quiz)      -->
+    <!-- ===================================================================== -->
+    <section id="assessment" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-sage-50 via-sand-50 to-sage-100/70 rounded-[2.2rem] p-8 sm:p-12 border border-sage-200 shadow-soft">
+                
+                <div class="text-center max-w-2xl mx-auto space-y-3 mb-8">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-sage-700 text-xs font-bold font-heading border border-sage-200">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>أداة مجانية للاطمئنان على ذاتك</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900">
+                        مقياس الاطمئنان النفسي السريع
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        أجب على 4 أسئلة قصيرة حول شعورك خلال الأسبوعين الماضيين للحصول على توجيه مبدئي داعم (هذا المقياس استرشادي ولا يُعد تشخيصاً طبياً).
+                    </p>
+                </div>
+
+                <!-- حاوية الاختبار التفاعلي -->
+                <div id="quizContainer" class="bg-white rounded-3xl p-6 sm:p-8 border border-sage-100 shadow-sm">
+                    <!-- شريط التقدم -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-xs font-bold font-heading text-slate-500 mb-2">
+                            <span id="quizStepText">السؤال 1 من 4</span>
+                            <span id="quizPercentText">25%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-sage-100 rounded-full overflow-hidden">
+                            <div id="quizProgressBar" class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width: 25%"></div>
+                        </div>
+                    </div>
+
+                    <!-- نص السؤال -->
+                    <h3 id="quizQuestion" class="text-lg sm:text-xl font-heading font-bold text-slate-900 mb-6">
+                        1. كم مرة شعرت بالتوتر أو القلق المستمر وصعوبة تهدئة أفكارك؟
+                    </h3>
+
+                    <!-- الخيارات -->
+                    <div id="quizOptions" class="space-y-3">
+                        <!-- يتم توليد الخيارات بواسطة JavaScript -->
+                    </div>
+                </div>
+
+                <!-- نتيجة الاختبار (مخفية مبدئياً) -->
+                <div id="quizResult" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-sage-200 shadow-sm text-center space-y-5">
+                    <div id="resultIcon" class="w-16 h-16 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <h3 id="resultTitle" class="text-2xl font-heading font-extrabold text-slate-900"></h3>
+                    <p id="resultDescription" class="text-slate-600 leading-relaxed max-w-xl mx-auto"></p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                        <a href="#booking" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-heading font-bold text-sm transition-all">
+                            احجز جلسة استشارية مع أ. فرحة حسن
+                        </a>
+                        <a id="quizWhatsAppBtn" href="https://wa.me/201029132258" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>مشاركة النتيجة عبر واتساب</span>
+                        </a>
+                        <button onclick="resetQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sage-50 hover:bg-sage-100 text-sage-800 font-heading font-bold text-sm transition-all">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. قصص تعافي وآراء المستفيدين (Testimonials)                          -->
+    <!-- ===================================================================== -->
+    <section class="py-20 bg-sand-50 border-t border-sage-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-bold font-heading">
+                    تجارب حقيقية بأسماء مستعارة حفاظاً على الخصوصية
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900">
+                    كلمات من رحلات التعافي
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- رأي 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-sage-100 shadow-card flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            "كنت مترددة جداً قبل حجز أول جلسة، لكن أسلوب أ. فرحة حسن المريح واحتواءها جعلني أشعر بالأمان من أول 10 دقائق. ساعدتني كثيراً في السيطرة على نوبات الهلع والتفكير الزائد."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-sage-100 text-sage-700 font-heading font-bold flex items-center justify-center">س</div>
+                        <div>
+                            <div class="font-heading font-bold text-slate-900 text-sm">سارة م. (اسم مستعار)</div>
+                            <div class="text-xs text-slate-500">جلسات علاج القلق - أونلاين</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رأي 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-sage-100 shadow-card flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            "مررت بفترة احتراق وظيفي واكتئاب أفقدني الرغبة في أي شيء. الجلسات مع أ. فرحة لم تكن مجرد فضفضة، بل خطوات عملية واضحة ساعدتني أرجع لحياتي وشغفي بالتدريج."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-sand-200 text-sage-800 font-heading font-bold flex items-center justify-center">أ</div>
+                        <div>
+                            <div class="font-heading font-bold text-slate-900 text-sm">أحمد ك. (اسم مستعار)</div>
+                            <div class="text-xs text-slate-500">جلسات فردية - العيادة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رأي 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-sage-100 shadow-card flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            "الاستشارات الأسرية مع أ. فرحة أنقذت علاقتنا الزوجية من سوء الفهم المستمر. تعلمنا كيف نسمع بعض بهدوء ونضع حدوداً صحية تحفظ المودة والاحترام."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-700 font-heading font-bold flex items-center justify-center">ن</div>
+                        <div>
+                            <div class="font-heading font-bold text-slate-900 text-sm">نوران ع. (اسم مستعار)</div>
+                            <div class="text-xs text-slate-500">استشارات أسرية وزوجية</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. مقالات ونصائح نفسية (Articles & Resources)                         -->
+    <!-- ===================================================================== -->
+    <section id="articles" class="py-20 bg-white border-t border-sage-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div class="space-y-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-bold font-heading">
+                        مكتبة الوعي النفسي
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900">
+                        مقالات وإرشادات بقلم أ. فرحة حسن
+                    </h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm">
+                    قراءات مبسطة ومبنية على أسس علمية تساعدك على ف
